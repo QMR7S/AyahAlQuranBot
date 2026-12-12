@@ -5,7 +5,7 @@ Mini App planned as a later project phase.
 
 ## Current phase
 
-Phase 1.1 — Core Foundation.
+Phase 1.6 — Core foundation, bot profile and command configuration.
 
 The current implementation provides:
 - `/start`, `/help`, and `/menu`.
@@ -50,3 +50,21 @@ have a verified source and an appropriate usage basis.
 Local tests and `tgcloud run` are not deployments. Review `tgcloud status`
 before any push. Database schema changes require a separate reviewed migration.
 Do not deploy or migrate without an explicit release decision.
+
+## Bot configuration audit
+
+Run `npm run bot:audit` to inspect the linked bot identity, profile,
+and command scopes through read-only Bot API calls.
+
+Run `npm run webhook:status` to inspect webhook state using the TgCloud CLI.
+
+## Telegram bot profile
+
+- `npm run bot:audit` — read the bot profile and command scopes.
+- `npm run profile:configure` — safely configure the approved profile
+  descriptions and command scopes, then read them back for verification.
+- `npm run webhook:status` — inspect the managed webhook with TgCloud CLI.
+
+The bot display name is preserved. Arabic-specific descriptions and
+commands are configured for Arabic-speaking private chats. English
+descriptions and commands are used as fallback values.

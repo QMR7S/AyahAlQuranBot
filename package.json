@@ -6,10 +6,13 @@
     "deploy": "tgcloud push",
     "status": "tgcloud status",
     "run": "tgcloud run",
-    "check": "node --check tgcloud/handlers/message.js && node --check tgcloud/handlers/callback_query.js && node --check tgcloud/lib/menu.js && node --check tgcloud/lib/updates.js && node --check tests/menu.test.js && node --check tests/updates.test.js && node --check tgcloud/schema.js",
+    "check": "node --check tgcloud/handlers/message.js && node --check tgcloud/handlers/callback_query.js && node --check tgcloud/lib/menu.js && node --check tgcloud/lib/updates.js && node --check tests/menu.test.js && node --check tests/updates.test.js && node --check tgcloud/schema.js && node --check tgcloud/tasks/audit_bot.js && node --check tests/audit.test.js && node --check tgcloud/lib/profile.js && node --check tgcloud/tasks/configure_profile.js && node --check tests/profile.test.js",
     "test": "node --test tests/*.test.js",
     "validate": "npm run check && npm test",
-    "cli:version": "tgcloud --version"
+    "cli:version": "tgcloud --version",
+    "bot:audit": "tgcloud run tasks/audit_bot '{}'",
+    "webhook:status": "tgcloud webhook",
+    "profile:configure": "tgcloud run tasks/configure_profile '{}'"
   },
   "devDependencies": {
     "@tgcloud/cli": "0.3.0"

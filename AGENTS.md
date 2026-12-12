@@ -218,3 +218,23 @@ The platform manages the bot's webhook for you, derived from your deployed
 - Do not run `tgcloud push` without reviewing the exact deployment diff and
   receiving an explicit release decision.
 - Never edit, print, commit, or delete `.tgcloud/` credentials or state.
+
+## Webhook inspection
+
+- In the linked AYAH Serverless environment, calling
+  `api.getWebhookInfo()` returned BotApiError 403 with
+  `Method getWebhookInfo is restricted`.
+- Do not use this Bot API method in project audit tasks.
+- Inspect webhook URL, allowed updates, pending updates, delivery errors
+  and synchronization using the read-only `tgcloud webhook` CLI command.
+
+## AYAH profile configuration
+
+- `tgcloud/tasks/configure_profile.js` changes the approved bot profile
+  descriptions and command scopes. It must verify the exact bot identity
+  and inspect all existing values before writing.
+- The task must stop on unexpected non-empty settings and verify every
+  change through read-back API calls.
+- Preserve the existing display name unless a separate change is reviewed.
+- Running this task through `tgcloud run` changes live Telegram profile
+  metadata, but does not deploy the task module.
